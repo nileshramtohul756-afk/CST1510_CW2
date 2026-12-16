@@ -83,9 +83,14 @@ def ask_ai(question, df, api_key=None, history=None, client=None):
             return "No API key found. See the Ask AI page for how to add one."
         client = make_client(api_key)
 
+    # Keep countries/categories mentioned in earlier user messages during follow-ups.
+    user_context = " ".join(
+        [m["content"] for m in (history or []) if m.get("role") == "user"] + [question]
+    )
+
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "system", "content": build_data_summary(df, question=question)},
+        {"role": "system", "content": build_data_summary(df, question=user_context)},
     ]
     messages += history or []
     messages.append({"role": "user", "content": question})
