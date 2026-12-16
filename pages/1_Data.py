@@ -17,6 +17,7 @@ conn = connect_database()
 try:
     df = get_all_records(conn)
 except Exception:          # the records table does not exist yet
+    conn.close()
     st.info("The database has no data yet. Run `python load_data.py` in the terminal first.")
     st.stop()
 
@@ -27,10 +28,17 @@ search_text = right.text_input("Contains")
 if search_text:
     df = search_records(conn, search_column, search_text)
 
+# stop cleanly if search returned no rows
+if df.empty:
+    st.warning("No matching rows found.")
+    conn.close()
+    st.stop()
+
 # keep rows where deaths is within the selected slider range
 low, high = int(df["deaths"].min()), int(df["deaths"].max())
-chosen_range = st.slider("Deaths range", low, high, (low, high))
-df = df[df["deaths"].between(*chosen_range)]
+if low < high:
+    chosen_range = st.slider("Deaths range", low, high, (low, high))
+    df = df[df["deaths"].between(*chosen_range)]
 
 # sort
 sort_column = st.selectbox("Sort by", df.columns)
