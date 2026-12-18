@@ -1,9 +1,4 @@
 
-
-
-
-# Question: Which continent has the highest average cases and how do cases compare to thew population?
-
 """
 pages/2_Dashboard.py - Week 11: numbers and charts about the data.
 """

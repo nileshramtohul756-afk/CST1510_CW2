@@ -25,6 +25,6 @@ if __name__ == "__main__":
     else:
         print("DATA/raw.csv not found - run fetch_data.py first.")
 
-    moved = migrate_users_file(conn, DATA_FOLDER / "users.txt")
+    moved = migrate_users_file(conn, DATA_FOLDER / "users.txt") # migrates users from users.txt to the database
     print(f"Moved {moved} user(s) from users.txt into the users table.")
-    conn.close()
+    conn.close() # closes the database connection after loading the data

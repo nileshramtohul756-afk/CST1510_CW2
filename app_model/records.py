@@ -24,7 +24,7 @@ def get_columns(conn):
     return [column[0] for column in cur.description]
 
 
-def get_all_records(conn):
+def get_all_records(conn): # pulls every row into a pandas table
     """Every row, as a table, with a row_id column at the front."""
     return pd.read_sql(f"SELECT rowid AS row_id, * FROM {TABLE}", conn)
 
@@ -35,7 +35,7 @@ def count_records(conn):
     return cur.fetchone()[0]
 
 
-def _check_column(conn, column):
+def _check_column(conn, column): 
     """A ? can protect a value but not a column NAME, so names are checked against the real list."""
     if column not in get_columns(conn):
         raise ValueError(f"Unknown column: {column}")
@@ -73,4 +73,4 @@ def delete_record(conn, row_id):
     cur = conn.cursor()
     cur.execute(f"DELETE FROM {TABLE} WHERE rowid = ?", (row_id,))
     conn.commit()
-    return cur.rowcount
+    return cur.rowcounuhy

@@ -12,7 +12,7 @@ from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
 st.set_page_config(page_title="Pouroushottam Ramtohul's Data App", layout="wide")
-init_session()
+init_session() # sets the default login state
 
 conn = connect_database()
 create_user_table(conn)
@@ -34,7 +34,7 @@ else:
             password = st.text_input("Password", type="password")
             submitted = st.form_submit_button("Log in")
         if submitted:
-            ok, message = login_user(conn, username, password)
+            ok, message = login_user(conn, username, password) # checks if the credentials are correct
             if ok:
                 user = get_user(conn, username.strip())
                 log_in(user[1], user[3])          # the username and role stored in the database
@@ -52,7 +52,7 @@ else:
             if new_password != confirm:
                 st.error("The two passwords do not match.")
             else:
-                ok, message = register_user(conn, new_name, new_password)
+                ok, message = register_user(conn, new_name, new_password) # validates and saves the new account in the database
                 if ok:
                     st.success(message)
                 else:

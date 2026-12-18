@@ -27,7 +27,7 @@ def make_records(tmp_path):
     return conn
 
 # ---- users ---------------------------------------------------------------------
-
+#checks user accounts and security
 def test_register_then_login(tmp_path):
     """Register a user, then log in with the same credentials."""
     conn = make_db(tmp_path)
@@ -56,7 +56,7 @@ def test_password_is_not_stored_as_plain_text(tmp_path):
     assert "longenough1" not in get_user(conn, "anna")[2]
 
 # ---- data ----------------------------------------------------------------------
-
+#checks the records table 
 def test_add_update_delete(tmp_path):
     """Add a row, update it, then delete it."""
     conn = make_records(tmp_path)
@@ -89,13 +89,13 @@ class FakeClient:
     """Pretends to be the AI client and remembers what it was sent."""
 
     def __init__(self):
-        self.sent = None
-        self.chat = self
+        self.sent = None # blank space that remembbers what was sent to it
+        self.chat = self # copies the layout of the real Groq client
         self.completions = self
 
     def create(self, **kwargs):
         """ Pretends to send a request to the AI and returns a fake answer. """
-        self.sent = kwargs["messages"]
+        self.sent = kwargs["messages"] # saves oncoming messages
         message = type("Message", (), {"content": "fake answer"})()
         choice = type("Choice", (), {"message": message})()
         return type("Response", (), {"choices": [choice]})()
