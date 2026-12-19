@@ -25,6 +25,7 @@ def is_valid_hash(password, hashed):
     return bcrypt.checkpw(password.encode("utf-8"), hashed.encode("utf-8"))
 
 
+
 # ---- SQL: create, read, update, delete -------------------------------------
 
 def add_user(conn, username, password_hash, role="user"):
